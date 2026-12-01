@@ -12,4 +12,10 @@ interface MyRecipeDao {
 
     @Query("SELECT * FROM my_recipes ORDER BY createdAt DESC")
     fun getAll(): Flow<List<MyRecipeEntity>>
+
+    @Query("SELECT * FROM my_recipes WHERE id = :id")
+    fun getById(id: Long): Flow<MyRecipeEntity?>
+
+    @Query("DELETE FROM my_recipes WHERE id = :id")
+    suspend fun delete(id: Long)
 }
