@@ -37,8 +37,15 @@ private enum class Tab(val route: String, @StringRes val label: Int, val icon: I
 
 @Composable
 fun RecipeApp(navController: NavHostController = rememberNavController()) {
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val showBottomBar = Tab.entries.any { it.route == backStackEntry?.destination?.route }
+
     Scaffold(
-        bottomBar = { RecipeBottomBar(navController) },
+        bottomBar = {
+            if (showBottomBar) {
+                RecipeBottomBar(navController)
+            }
+        },
         contentWindowInsets = WindowInsets(0)
     ) { innerPadding ->
         NavHost(
