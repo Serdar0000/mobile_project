@@ -25,4 +25,8 @@ class MyRecipeRepository(private val dao: MyRecipeDao) {
             photoPath = photoPath
         )
     )
+
+    suspend fun delete(id: Long) {
+        dao.delete(id)
+    }
 }
