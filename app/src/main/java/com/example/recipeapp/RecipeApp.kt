@@ -64,8 +64,7 @@ fun RecipeApp(navController: NavHostController = rememberNavController()) {
         ) {
             composable(route = Tab.Home.route) {
                 HomeScreen(
-                    onRecipeClick = { id -> navController.navigate("detail/$id") },
-                    onFavoritesClick = { navController.navigate(Tab.Favorites.route) }
+                    onRecipeClick = { id -> navController.navigate("detail/$id") }
                 )
             }
             composable(

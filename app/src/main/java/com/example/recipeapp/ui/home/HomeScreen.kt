@@ -15,7 +15,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -46,7 +45,6 @@ import com.example.recipeapp.ui.components.RecipeTopAppBar
 @Composable
 fun HomeScreen(
     onRecipeClick: (String) -> Unit,
-    onFavoritesClick: () -> Unit,
     viewModel: HomeViewModel = viewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -57,15 +55,7 @@ fun HomeScreen(
         topBar = {
             RecipeTopAppBar(
                 title = stringResource(R.string.home_title),
-                canNavigateBack = false,
-                actions = {
-                    IconButton(onClick = onFavoritesClick) {
-                        Icon(
-                            imageVector = Icons.Filled.Favorite,
-                            contentDescription = stringResource(R.string.open_favorites)
-                        )
-                    }
-                }
+                canNavigateBack = false
             )
         }
     ) { innerPadding ->
