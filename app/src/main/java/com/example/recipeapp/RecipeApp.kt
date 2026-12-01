@@ -1,37 +1,97 @@
 package com.example.recipeapp
 
+import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
+import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.recipeapp.ui.detail.RecipeDetailScreen
 import com.example.recipeapp.ui.favorites.FavoritesScreen
 import com.example.recipeapp.ui.home.HomeScreen
 
+private enum class Tab(val route: String, @StringRes val label: Int, val icon: ImageVector) {
+    Home("home", R.string.tab_home, Icons.Filled.Home),
+    Favorites("favorites", R.string.tab_favorites, Icons.Filled.Favorite)
+}
+
 @Composable
 fun RecipeApp(navController: NavHostController = rememberNavController()) {
-    NavHost(navController = navController, startDestination = "home") {
-        composable(route = "home") {
-            HomeScreen(
-                onRecipeClick = { id -> navController.navigate("detail/$id") },
-                onFavoritesClick = { navController.navigate("favorites") }
-            )
-        }
-        composable(
-            route = "detail/{recipeId}",
-            arguments = listOf(navArgument("recipeId") { type = NavType.StringType })
+    Scaffold(
+        bottomBar = { RecipeBottomBar(navController) },
+        contentWindowInsets = WindowInsets(0)
+    ) { innerPadding ->
+        NavHost(
+            navController = navController,
+            startDestination = Tab.Home.route,
+            modifier = Modifier
+                .padding(innerPadding)
+                .consumeWindowInsets(innerPadding)
         ) {
-            RecipeDetailScreen(
-                onBack = { navController.navigateUp() }
-            )
+            composable(route = Tab.Home.route) {
+                HomeScreen(
+                    onRecipeClick = { id -> navController.navigate("detail/$id") },
+                    onFavoritesClick = { navController.navigate(Tab.Favorites.route) }
+                )
+            }
+            composable(
+                route = "detail/{recipeId}",
+                arguments = listOf(navArgument("recipeId") { type = NavType.StringType })
+            ) {
+                RecipeDetailScreen(
+                    onBack = { navController.navigateUp() }
+                )
+            }
+            composable(route = Tab.Favorites.route) {
+                FavoritesScreen(
+                    onRecipeClick = { id -> navController.navigate("detail/$id") },
+                    onBack = { navController.navigateUp() }
+                )
+            }
         }
-        composable(route = "favorites") {
-            FavoritesScreen(
-                onRecipeClick = { id -> navController.navigate("detail/$id") },
-                onBack = { navController.navigateUp() }
+    }
+}
+
+@Composable
+private fun RecipeBottomBar(navController: NavHostController) {
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val currentDestination = backStackEntry?.destination
+
+    NavigationBar {
+        Tab.entries.forEach { tab ->
+            NavigationBarItem(
+                selected = currentDestination?.hierarchy?.any { it.route == tab.route } == true,
+                onClick = {
+                    navController.navigate(tab.route) {
+                        popUpTo(navController.graph.findStartDestination().id) {
+                            saveState = true
+                        }
+                        launchSingleTop = true
+                        restoreState = true
+                    }
+                },
+                icon = { Icon(tab.icon, contentDescription = null) },
+                label = { Text(stringResource(tab.label)) }
             )
         }
     }
