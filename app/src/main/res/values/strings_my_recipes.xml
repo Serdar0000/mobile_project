@@ -1,0 +1,4 @@
+<resources>
+    <string name="my_recipes_title">My recipes</string>
+    <string name="my_recipes_empty">Add your first recipe</string>
+</resources>

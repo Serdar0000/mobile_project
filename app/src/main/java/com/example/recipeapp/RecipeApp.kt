@@ -17,6 +17,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
@@ -29,10 +30,16 @@ import androidx.navigation.navArgument
 import com.example.recipeapp.ui.detail.RecipeDetailScreen
 import com.example.recipeapp.ui.favorites.FavoritesScreen
 import com.example.recipeapp.ui.home.HomeScreen
+import com.example.recipeapp.ui.myrecipes.MyRecipesScreen
 
-private enum class Tab(val route: String, @StringRes val label: Int, val icon: ImageVector) {
-    Home("home", R.string.tab_home, Icons.Filled.Home),
-    Favorites("favorites", R.string.tab_favorites, Icons.Filled.Favorite)
+private enum class Tab(
+    val route: String,
+    @StringRes val label: Int,
+    val icon: @Composable () -> ImageVector
+) {
+    Home("home", R.string.tab_home, { Icons.Filled.Home }),
+    Favorites("favorites", R.string.tab_favorites, { Icons.Filled.Favorite }),
+    MyRecipes("my_recipes", R.string.tab_my_recipes, { ImageVector.vectorResource(R.drawable.ic_menu_book) })
 }
 
 @Composable
@@ -75,6 +82,9 @@ fun RecipeApp(navController: NavHostController = rememberNavController()) {
                     onBack = { navController.navigateUp() }
                 )
             }
+            composable(route = Tab.MyRecipes.route) {
+                MyRecipesScreen()
+            }
         }
     }
 }
@@ -97,7 +107,7 @@ private fun RecipeBottomBar(navController: NavHostController) {
                         restoreState = true
                     }
                 },
-                icon = { Icon(tab.icon, contentDescription = null) },
+                icon = { Icon(tab.icon(), contentDescription = null) },
                 label = { Text(stringResource(tab.label)) }
             )
         }
