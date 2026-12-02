@@ -39,12 +39,16 @@ fun AddRecipeScreen(
     photoPath: String?,
     onBack: () -> Unit,
     onTakePhoto: () -> Unit,
+    onSaved: () -> Unit,
     viewModel: AddRecipeViewModel = viewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
     LaunchedEffect(photoPath) {
         photoPath?.let(viewModel::onPhotoTaken)
+    }
+    LaunchedEffect(state.isSaved) {
+        if (state.isSaved) onSaved()
     }
 
     Scaffold(
@@ -121,7 +125,11 @@ fun AddRecipeScreen(
                 minLines = 4,
                 modifier = Modifier.fillMaxWidth()
             )
-            Button(onClick = viewModel::onSaveClick, modifier = Modifier.fillMaxWidth()) {
+            Button(
+                onClick = viewModel::onSaveClick,
+                enabled = !state.isSaving,
+                modifier = Modifier.fillMaxWidth()
+            ) {
                 Text(stringResource(R.string.save_recipe))
             }
         }

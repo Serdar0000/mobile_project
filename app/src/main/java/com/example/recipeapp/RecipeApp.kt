@@ -97,7 +97,8 @@ fun RecipeApp(navController: NavHostController = rememberNavController()) {
                 AddRecipeScreen(
                     photoPath = photoPath,
                     onBack = { navController.navigateUp() },
-                    onTakePhoto = { navController.navigate("camera") }
+                    onTakePhoto = { navController.navigate("camera") },
+                    onSaved = { navController.navigateUp() }
                 )
             }
             composable(route = "camera") {

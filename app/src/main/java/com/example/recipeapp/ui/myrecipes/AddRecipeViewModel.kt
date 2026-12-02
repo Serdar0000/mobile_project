@@ -1,10 +1,15 @@
 package com.example.recipeapp.ui.myrecipes
 
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.recipeapp.data.MyRecipeRepository
+import com.example.recipeapp.data.local.AppDatabase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 
 data class AddRecipeUiState(
     val title: String = "",
@@ -12,10 +17,16 @@ data class AddRecipeUiState(
     val ingredients: String = "",
     val instructions: String = "",
     val photoPath: String? = null,
-    val showTitleError: Boolean = false
+    val showTitleError: Boolean = false,
+    val isSaving: Boolean = false,
+    val isSaved: Boolean = false
 )
 
-class AddRecipeViewModel : ViewModel() {
+class AddRecipeViewModel(application: Application) : AndroidViewModel(application) {
+
+    private val repository = MyRecipeRepository(
+        AppDatabase.getInstance(application).myRecipeDao()
+    )
 
     private val _uiState = MutableStateFlow(AddRecipeUiState())
     val uiState: StateFlow<AddRecipeUiState> = _uiState.asStateFlow()
@@ -41,8 +52,22 @@ class AddRecipeViewModel : ViewModel() {
     }
 
     fun onSaveClick() {
-        if (_uiState.value.title.isBlank()) {
+        val state = _uiState.value
+        if (state.isSaving) return
+        if (state.title.isBlank()) {
             _uiState.update { it.copy(showTitleError = true) }
+            return
+        }
+        _uiState.update { it.copy(isSaving = true) }
+        viewModelScope.launch {
+            repository.add(
+                title = state.title.trim(),
+                category = state.category.trim(),
+                ingredients = state.ingredients.trim(),
+                instructions = state.instructions.trim(),
+                photoPath = state.photoPath
+            )
+            _uiState.update { it.copy(isSaving = false, isSaved = true) }
         }
     }
 }
