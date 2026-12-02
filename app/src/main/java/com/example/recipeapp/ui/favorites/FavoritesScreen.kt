@@ -30,7 +30,6 @@ import com.example.recipeapp.ui.settings.SortMenu
 @Composable
 fun FavoritesScreen(
     onRecipeClick: (String) -> Unit,
-    onBack: () -> Unit,
     viewModel: FavoritesViewModel = viewModel()
 ) {
     val favorites by viewModel.favorites.collectAsStateWithLifecycle()

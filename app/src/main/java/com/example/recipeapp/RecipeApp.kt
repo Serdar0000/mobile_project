@@ -77,8 +77,7 @@ fun RecipeApp(navController: NavHostController = rememberNavController()) {
             }
             composable(route = Tab.Favorites.route) {
                 FavoritesScreen(
-                    onRecipeClick = { id -> navController.navigate("detail/$id") },
-                    onBack = { navController.navigateUp() }
+                    onRecipeClick = { id -> navController.navigate("detail/$id") }
                 )
             }
             composable(route = Tab.MyRecipes.route) {
