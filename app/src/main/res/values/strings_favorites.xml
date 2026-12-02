@@ -8,4 +8,6 @@
     <string name="rating_stars">Rating %1$d of 5</string>
     <string name="save">Save</string>
     <string name="cancel">Cancel</string>
+    <string name="remove_favorite">Remove</string>
+    <string name="no_note_yet">%1$s · no note yet</string>
 </resources>
