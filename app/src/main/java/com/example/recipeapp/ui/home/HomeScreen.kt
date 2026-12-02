@@ -5,14 +5,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -44,8 +42,7 @@ import com.example.recipeapp.R
 import com.example.recipeapp.data.Recipe
 import com.example.recipeapp.ui.UiState
 import com.example.recipeapp.ui.components.RecipeCard
-import com.example.recipeapp.ui.auth.SignOutButton
-import com.example.recipeapp.ui.settings.ThemeToggleButton
+import com.example.recipeapp.ui.components.ScreenHeader
 
 @Composable
 fun HomeScreen(
@@ -57,7 +54,7 @@ fun HomeScreen(
     val favoriteIds by viewModel.favoriteIds.collectAsStateWithLifecycle()
 
     Scaffold(
-        topBar = { HomeHeader() }
+        topBar = { ScreenHeader(title = stringResource(R.string.home_headline)) }
     ) { innerPadding ->
         Column(modifier = Modifier.padding(innerPadding)) {
             OutlinedTextField(
@@ -93,34 +90,6 @@ fun HomeScreen(
                 is UiState.Empty -> EmptyContent()
             }
         }
-    }
-}
-
-@Composable
-private fun HomeHeader() {
-    Row(
-        verticalAlignment = Alignment.Top,
-        modifier = Modifier
-            .fillMaxWidth()
-            .statusBarsPadding()
-            .padding(start = 20.dp, top = 16.dp, end = 8.dp, bottom = 8.dp)
-    ) {
-        Column(
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-            modifier = Modifier.weight(1f)
-        ) {
-            Text(
-                text = stringResource(R.string.home_subtitle),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Text(
-                text = stringResource(R.string.home_headline),
-                style = MaterialTheme.typography.headlineSmall
-            )
-        }
-        ThemeToggleButton()
-        SignOutButton()
     }
 }
 

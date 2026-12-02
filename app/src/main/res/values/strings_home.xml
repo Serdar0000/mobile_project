@@ -1,5 +1,4 @@
 <resources>
-    <string name="home_subtitle">Recipes from TheMealDB</string>
     <string name="home_headline">What are we cooking today?</string>
     <string name="search_label">Search by name…</string>
     <string name="no_recipes_found">No recipes found</string>

@@ -30,7 +30,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.recipeapp.R
 import com.example.recipeapp.data.local.MyRecipeEntity
-import com.example.recipeapp.ui.components.RecipeTopAppBar
+import com.example.recipeapp.ui.components.ScreenHeader
 
 @Composable
 fun MyRecipesScreen(
@@ -53,10 +53,7 @@ fun MyRecipesScreen(
 
     Scaffold(
         topBar = {
-            RecipeTopAppBar(
-                title = stringResource(R.string.my_recipes_title),
-                canNavigateBack = false
-            )
+            ScreenHeader(title = stringResource(R.string.my_recipes_title))
         },
         floatingActionButton = {
             ExtendedFloatingActionButton(
