@@ -40,8 +40,7 @@ fun FavoritesScreen(
         topBar = {
             RecipeTopAppBar(
                 title = stringResource(R.string.favorites_title),
-                canNavigateBack = true,
-                onBack = onBack,
+                canNavigateBack = false,
                 actions = { SortMenu() }
             )
         }
