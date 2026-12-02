@@ -7,6 +7,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -23,7 +27,10 @@ import com.example.recipeapp.data.local.MyRecipeEntity
 import com.example.recipeapp.ui.components.RecipeTopAppBar
 
 @Composable
-fun MyRecipesScreen(viewModel: MyRecipesViewModel = viewModel()) {
+fun MyRecipesScreen(
+    onAddClick: () -> Unit,
+    viewModel: MyRecipesViewModel = viewModel()
+) {
     val recipes by viewModel.recipes.collectAsStateWithLifecycle()
 
     Scaffold(
@@ -32,6 +39,14 @@ fun MyRecipesScreen(viewModel: MyRecipesViewModel = viewModel()) {
                 title = stringResource(R.string.my_recipes_title),
                 canNavigateBack = false
             )
+        },
+        floatingActionButton = {
+            FloatingActionButton(onClick = onAddClick) {
+                Icon(
+                    imageVector = Icons.Filled.Add,
+                    contentDescription = stringResource(R.string.add_recipe_title)
+                )
+            }
         }
     ) { innerPadding ->
         if (recipes.isEmpty()) {

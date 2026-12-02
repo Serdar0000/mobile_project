@@ -30,6 +30,8 @@ import androidx.navigation.navArgument
 import com.example.recipeapp.ui.detail.RecipeDetailScreen
 import com.example.recipeapp.ui.favorites.FavoritesScreen
 import com.example.recipeapp.ui.home.HomeScreen
+import com.example.recipeapp.ui.myrecipes.AddRecipeScreen
+import com.example.recipeapp.ui.myrecipes.CameraScreen
 import com.example.recipeapp.ui.myrecipes.MyRecipesScreen
 
 private enum class Tab(
@@ -81,7 +83,21 @@ fun RecipeApp(navController: NavHostController = rememberNavController()) {
                 )
             }
             composable(route = Tab.MyRecipes.route) {
-                MyRecipesScreen()
+                MyRecipesScreen(
+                    onAddClick = { navController.navigate("add_recipe") }
+                )
+            }
+            composable(route = "add_recipe") {
+                AddRecipeScreen(
+                    onBack = { navController.navigateUp() },
+                    onTakePhoto = { navController.navigate("camera") }
+                )
+            }
+            composable(route = "camera") {
+                CameraScreen(
+                    onBack = { navController.navigateUp() },
+                    onPhotoTaken = { navController.navigateUp() }
+                )
             }
         }
     }
