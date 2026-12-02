@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -30,7 +31,8 @@ import com.example.recipeapp.ui.settings.SettingsViewModel
 @Composable
 fun ScreenHeader(
     title: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    actions: @Composable RowScope.() -> Unit = {}
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -45,6 +47,7 @@ fun ScreenHeader(
             style = MaterialTheme.typography.headlineSmall,
             modifier = Modifier.weight(1f)
         )
+        actions()
         ThemeIconButton()
         SignOutIconButton()
     }
@@ -79,10 +82,7 @@ private fun HeaderIconButton(
 ) {
     IconButton(
         onClick = onClick,
-        modifier = Modifier
-            .size(44.dp)
-            .background(MaterialTheme.colorScheme.surfaceContainerLowest, CircleShape)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape)
+        modifier = Modifier.headerCircle()
     ) {
         Icon(
             painter = painterResource(iconRes),
@@ -91,3 +91,9 @@ private fun HeaderIconButton(
         )
     }
 }
+
+@Composable
+fun Modifier.headerCircle(): Modifier = this
+    .size(44.dp)
+    .background(MaterialTheme.colorScheme.surfaceContainerLowest, CircleShape)
+    .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape)

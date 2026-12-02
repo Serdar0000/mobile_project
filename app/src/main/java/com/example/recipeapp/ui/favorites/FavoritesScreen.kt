@@ -24,7 +24,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.recipeapp.R
 import com.example.recipeapp.data.local.FavoriteEntity
-import com.example.recipeapp.ui.components.RecipeTopAppBar
+import com.example.recipeapp.ui.components.ScreenHeader
+import com.example.recipeapp.ui.components.headerCircle
 import com.example.recipeapp.ui.settings.SortMenu
 
 @Composable
@@ -37,10 +38,9 @@ fun FavoritesScreen(
 
     Scaffold(
         topBar = {
-            RecipeTopAppBar(
+            ScreenHeader(
                 title = stringResource(R.string.favorites_title),
-                canNavigateBack = false,
-                actions = { SortMenu() }
+                actions = { SortMenu(modifier = Modifier.headerCircle()) }
             )
         }
     ) { innerPadding ->
