@@ -1,19 +1,29 @@
 package com.example.recipeapp.ui.myrecipes
 
 import android.Manifest
+import android.content.Context
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.camera.core.CameraSelector
+import androidx.camera.core.ImageCapture
+import androidx.camera.core.ImageCaptureException
+import androidx.camera.core.Preview
+import androidx.camera.lifecycle.ProcessCameraProvider
+import androidx.camera.view.PreviewView
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LargeFloatingActionButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -22,12 +32,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.example.recipeapp.R
 import com.example.recipeapp.ui.components.RecipeTopAppBar
+import java.io.File
 
 @Composable
 fun CameraScreen(
@@ -68,7 +82,7 @@ fun CameraScreen(
             contentAlignment = Alignment.Center
         ) {
             if (hasPermission) {
-                Text(stringResource(R.string.take_photo))
+                CameraContent(onPhotoTaken = onPhotoTaken)
             } else {
                 PermissionMessage(
                     onRequest = { permissionLauncher.launch(Manifest.permission.CAMERA) }
@@ -76,6 +90,100 @@ fun CameraScreen(
             }
         }
     }
+}
+
+@Composable
+private fun CameraContent(onPhotoTaken: (String) -> Unit) {
+    val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val imageCapture = remember { ImageCapture.Builder().build() }
+    var isCapturing by remember { mutableStateOf(false) }
+    var showError by remember { mutableStateOf(false) }
+
+    DisposableEffect(Unit) {
+        onDispose {
+            ProcessCameraProvider.getInstance(context).get().unbindAll()
+        }
+    }
+
+    Box(modifier = Modifier.fillMaxSize()) {
+        AndroidView(
+            factory = { viewContext ->
+                PreviewView(viewContext).also { previewView ->
+                    val providerFuture = ProcessCameraProvider.getInstance(viewContext)
+                    providerFuture.addListener({
+                        val provider = providerFuture.get()
+                        val preview = Preview.Builder().build()
+                        preview.setSurfaceProvider(previewView.surfaceProvider)
+                        val camera = if (provider.hasCamera(CameraSelector.DEFAULT_BACK_CAMERA)) {
+                            CameraSelector.DEFAULT_BACK_CAMERA
+                        } else {
+                            CameraSelector.DEFAULT_FRONT_CAMERA
+                        }
+                        provider.unbindAll()
+                        provider.bindToLifecycle(lifecycleOwner, camera, preview, imageCapture)
+                    }, ContextCompat.getMainExecutor(viewContext))
+                }
+            },
+            modifier = Modifier.fillMaxSize()
+        )
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(32.dp)
+        ) {
+            if (showError) {
+                Text(
+                    text = stringResource(R.string.photo_error),
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.padding(bottom = 16.dp)
+                )
+            }
+            LargeFloatingActionButton(
+                onClick = {
+                    if (isCapturing) return@LargeFloatingActionButton
+                    isCapturing = true
+                    showError = false
+                    val file = File(context.cacheDir, "photo.jpg")
+                    takePhoto(
+                        context = context,
+                        imageCapture = imageCapture,
+                        file = file,
+                        onSaved = { onPhotoTaken(file.absolutePath) },
+                        onError = {
+                            isCapturing = false
+                            showError = true
+                        }
+                    )
+                }
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_photo_camera),
+                    contentDescription = stringResource(R.string.capture_photo)
+                )
+            }
+        }
+    }
+}
+
+private fun takePhoto(
+    context: Context,
+    imageCapture: ImageCapture,
+    file: File,
+    onSaved: () -> Unit,
+    onError: () -> Unit
+) {
+    val options = ImageCapture.OutputFileOptions.Builder(file).build()
+    imageCapture.takePicture(
+        options,
+        ContextCompat.getMainExecutor(context),
+        object : ImageCapture.OnImageSavedCallback {
+            override fun onImageSaved(output: ImageCapture.OutputFileResults) = onSaved()
+
+            override fun onError(exception: ImageCaptureException) = onError()
+        }
+    )
 }
 
 @Composable
