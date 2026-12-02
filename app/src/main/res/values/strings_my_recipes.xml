@@ -14,4 +14,8 @@
     <string name="grant_permission">Allow camera</string>
     <string name="capture_photo">Capture photo</string>
     <string name="photo_error">Could not take the photo. Try again.</string>
+    <string name="delete_recipe">Delete recipe</string>
+    <string name="delete_recipe_question">Delete \"%1$s\"? This cannot be undone.</string>
+    <string name="delete_confirm">Delete</string>
+    <string name="delete_cancel">Cancel</string>
 </resources>
