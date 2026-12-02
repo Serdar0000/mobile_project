@@ -1,4 +1,12 @@
 <resources>
     <string name="my_recipes_title">My recipes</string>
     <string name="my_recipes_empty">Add your first recipe</string>
+    <string name="add_recipe_title">New recipe</string>
+    <string name="field_title">Title</string>
+    <string name="field_category">Category</string>
+    <string name="field_ingredients">Ingredients (one per line)</string>
+    <string name="field_instructions">Steps</string>
+    <string name="error_title_required">Enter a title</string>
+    <string name="take_photo">Take photo</string>
+    <string name="save_recipe">Save</string>
 </resources>
