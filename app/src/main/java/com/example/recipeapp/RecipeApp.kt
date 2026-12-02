@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
@@ -33,6 +34,8 @@ import com.example.recipeapp.ui.home.HomeScreen
 import com.example.recipeapp.ui.myrecipes.AddRecipeScreen
 import com.example.recipeapp.ui.myrecipes.CameraScreen
 import com.example.recipeapp.ui.myrecipes.MyRecipesScreen
+
+private const val PHOTO_PATH_KEY = "photo_path"
 
 private enum class Tab(
     val route: String,
@@ -87,8 +90,12 @@ fun RecipeApp(navController: NavHostController = rememberNavController()) {
                     onAddClick = { navController.navigate("add_recipe") }
                 )
             }
-            composable(route = "add_recipe") {
+            composable(route = "add_recipe") { entry ->
+                val photoPath by entry.savedStateHandle
+                    .getStateFlow<String?>(PHOTO_PATH_KEY, null)
+                    .collectAsStateWithLifecycle()
                 AddRecipeScreen(
+                    photoPath = photoPath,
                     onBack = { navController.navigateUp() },
                     onTakePhoto = { navController.navigate("camera") }
                 )
@@ -96,7 +103,12 @@ fun RecipeApp(navController: NavHostController = rememberNavController()) {
             composable(route = "camera") {
                 CameraScreen(
                     onBack = { navController.navigateUp() },
-                    onPhotoTaken = { navController.navigateUp() }
+                    onPhotoTaken = { path ->
+                        navController.previousBackStackEntry
+                            ?.savedStateHandle
+                            ?.set(PHOTO_PATH_KEY, path)
+                        navController.navigateUp()
+                    }
                 )
             }
         }

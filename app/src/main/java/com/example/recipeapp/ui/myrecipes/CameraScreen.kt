@@ -145,7 +145,7 @@ private fun CameraContent(onPhotoTaken: (String) -> Unit) {
                     if (isCapturing) return@LargeFloatingActionButton
                     isCapturing = true
                     showError = false
-                    val file = File(context.cacheDir, "photo.jpg")
+                    val file = createPhotoFile(context)
                     takePhoto(
                         context = context,
                         imageCapture = imageCapture,
@@ -165,6 +165,11 @@ private fun CameraContent(onPhotoTaken: (String) -> Unit) {
             }
         }
     }
+}
+
+private fun createPhotoFile(context: Context): File {
+    val folder = File(context.filesDir, "photos").apply { mkdirs() }
+    return File(folder, "${System.currentTimeMillis()}.jpg")
 }
 
 private fun takePhoto(

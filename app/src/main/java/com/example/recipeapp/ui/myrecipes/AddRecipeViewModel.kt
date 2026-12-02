@@ -36,6 +36,10 @@ class AddRecipeViewModel : ViewModel() {
         _uiState.update { it.copy(instructions = text) }
     }
 
+    fun onPhotoTaken(path: String) {
+        _uiState.update { it.copy(photoPath = path) }
+    }
+
     fun onSaveClick() {
         if (_uiState.value.title.isBlank()) {
             _uiState.update { it.copy(showTitleError = true) }

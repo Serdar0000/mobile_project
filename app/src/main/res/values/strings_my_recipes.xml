@@ -8,6 +8,7 @@
     <string name="field_instructions">Steps</string>
     <string name="error_title_required">Enter a title</string>
     <string name="take_photo">Take photo</string>
+    <string name="retake_photo">Retake photo</string>
     <string name="save_recipe">Save</string>
     <string name="camera_permission_needed">Camera access is needed to take a photo of your dish.</string>
     <string name="grant_permission">Allow camera</string>
