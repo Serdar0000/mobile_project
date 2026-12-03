@@ -1,4 +1,21 @@
 <resources>
     <string name="my_recipes_title">My recipes</string>
     <string name="my_recipes_empty">Add your first recipe</string>
+    <string name="add_recipe_title">New recipe</string>
+    <string name="field_title">Title</string>
+    <string name="field_category">Category</string>
+    <string name="field_ingredients">Ingredients (one per line)</string>
+    <string name="field_instructions">Steps</string>
+    <string name="error_title_required">Enter a title</string>
+    <string name="take_photo">Take photo</string>
+    <string name="retake_photo">Retake photo</string>
+    <string name="save_recipe">Save</string>
+    <string name="camera_permission_needed">Camera access is needed to take a photo of your dish.</string>
+    <string name="grant_permission">Allow camera</string>
+    <string name="capture_photo">Capture photo</string>
+    <string name="photo_error">Could not take the photo. Try again.</string>
+    <string name="delete_recipe">Delete recipe</string>
+    <string name="delete_recipe_question">Delete \"%1$s\"? This cannot be undone.</string>
+    <string name="delete_confirm">Delete</string>
+    <string name="delete_cancel">Cancel</string>
 </resources>
