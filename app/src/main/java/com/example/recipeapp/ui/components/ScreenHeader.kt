@@ -48,20 +48,34 @@ fun ScreenHeader(
             modifier = Modifier.weight(1f)
         )
         actions()
-        ThemeIconButton()
+        HeaderThemeButton()
         SignOutIconButton()
     }
 }
 
 @Composable
-private fun ThemeIconButton(viewModel: SettingsViewModel = viewModel()) {
+fun HeaderBackButton(onBack: () -> Unit, modifier: Modifier = Modifier) {
+    HeaderIconButton(
+        iconRes = R.drawable.ic_arrow_back,
+        contentDescription = stringResource(R.string.back_button),
+        onClick = onBack,
+        modifier = modifier
+    )
+}
+
+@Composable
+fun HeaderThemeButton(
+    modifier: Modifier = Modifier,
+    viewModel: SettingsViewModel = viewModel()
+) {
     val isDarkTheme by viewModel.isDarkTheme.collectAsStateWithLifecycle()
     HeaderIconButton(
         iconRes = if (isDarkTheme) R.drawable.ic_sun else R.drawable.ic_moon,
         contentDescription = stringResource(
             if (isDarkTheme) R.string.switch_to_light_theme else R.string.switch_to_dark_theme
         ),
-        onClick = viewModel::toggleTheme
+        onClick = viewModel::toggleTheme,
+        modifier = modifier
     )
 }
 
@@ -78,11 +92,12 @@ private fun SignOutIconButton(viewModel: AuthViewModel = viewModel()) {
 private fun HeaderIconButton(
     @DrawableRes iconRes: Int,
     contentDescription: String,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     IconButton(
         onClick = onClick,
-        modifier = Modifier.headerCircle()
+        modifier = modifier.headerCircle()
     ) {
         Icon(
             painter = painterResource(iconRes),

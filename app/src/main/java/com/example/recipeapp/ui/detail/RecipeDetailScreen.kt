@@ -1,15 +1,23 @@
 package com.example.recipeapp.ui.detail
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
@@ -25,6 +33,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -36,7 +46,8 @@ import coil3.compose.AsyncImage
 import com.example.recipeapp.R
 import com.example.recipeapp.data.Recipe
 import com.example.recipeapp.ui.UiState
-import com.example.recipeapp.ui.components.RecipeTopAppBar
+import com.example.recipeapp.ui.components.HeaderBackButton
+import com.example.recipeapp.ui.components.HeaderThemeButton
 import com.example.recipeapp.ui.theme.RecipeAppTheme
 
 @Composable
@@ -46,43 +57,61 @@ fun RecipeDetailScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val isFavorite by viewModel.isFavorite.collectAsStateWithLifecycle()
-    val recipe = (uiState as? UiState.Success)?.data
 
-    Scaffold(
-        topBar = {
-            RecipeTopAppBar(
-                title = recipe?.title ?: stringResource(R.string.detail_default_title),
-                canNavigateBack = true,
-                onBack = onBack
-            )
-        }
-    ) { innerPadding ->
-        val contentModifier = Modifier.padding(innerPadding)
-        when (val state = uiState) {
-            is UiState.Loading -> Box(
-                modifier = contentModifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
-                CircularProgressIndicator()
-            }
-            is UiState.Error -> DetailError(
-                message = state.message,
-                onRetry = viewModel::retry,
-                modifier = contentModifier
-            )
-            is UiState.Empty -> Box(
-                modifier = contentModifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(text = stringResource(R.string.detail_recipe_not_found))
-            }
-            is UiState.Success -> RecipeDetailContent(
-                recipe = state.data,
+    Scaffold(contentWindowInsets = WindowInsets(0)) { innerPadding ->
+        Box(modifier = Modifier.padding(innerPadding)) {
+            DetailState(
+                uiState = uiState,
                 isFavorite = isFavorite,
-                onFavoriteClick = viewModel::toggleFavorite,
-                modifier = contentModifier
+                onRetry = viewModel::retry,
+                onFavoriteClick = viewModel::toggleFavorite
             )
+            Row(
+                horizontalArrangement = Arrangement.SpaceBetween,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .statusBarsPadding()
+                    .padding(horizontal = 16.dp, vertical = 12.dp)
+            ) {
+                HeaderBackButton(onBack = onBack, modifier = Modifier.shadow(6.dp, CircleShape))
+                HeaderThemeButton(modifier = Modifier.shadow(6.dp, CircleShape))
+            }
         }
+    }
+}
+
+@Composable
+private fun DetailState(
+    uiState: UiState<Recipe>,
+    isFavorite: Boolean,
+    onRetry: () -> Unit,
+    onFavoriteClick: () -> Unit
+) {
+    val contentModifier = Modifier
+    when (val state = uiState) {
+        is UiState.Loading -> Box(
+            modifier = contentModifier.fillMaxSize(),
+            contentAlignment = Alignment.Center
+        ) {
+            CircularProgressIndicator()
+        }
+        is UiState.Error -> DetailError(
+            message = state.message,
+            onRetry = onRetry,
+            modifier = contentModifier
+        )
+        is UiState.Empty -> Box(
+            modifier = contentModifier.fillMaxSize(),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(text = stringResource(R.string.detail_recipe_not_found))
+        }
+        is UiState.Success -> RecipeDetailContent(
+            recipe = state.data,
+            isFavorite = isFavorite,
+            onFavoriteClick = onFavoriteClick,
+            modifier = contentModifier
+        )
     }
 }
 
@@ -132,9 +161,16 @@ private fun RecipeDetailContent(
             contentScale = ContentScale.Crop,
             modifier = Modifier
                 .fillMaxWidth()
-                .height(220.dp)
+                .height(320.dp)
         )
-        Column(modifier = Modifier.padding(16.dp)) {
+        Column(
+            modifier = Modifier
+                .offset(y = (-28).dp)
+                .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
+                .background(MaterialTheme.colorScheme.background)
+                .navigationBarsPadding()
+                .padding(start = 24.dp, top = 28.dp, end = 24.dp, bottom = 16.dp)
+        ) {
             Text(
                 text = recipe.title,
                 style = MaterialTheme.typography.headlineSmall
