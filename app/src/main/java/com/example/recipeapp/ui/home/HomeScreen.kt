@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Search
@@ -22,6 +23,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -40,7 +42,7 @@ import com.example.recipeapp.R
 import com.example.recipeapp.data.Recipe
 import com.example.recipeapp.ui.UiState
 import com.example.recipeapp.ui.components.RecipeCard
-import com.example.recipeapp.ui.components.RecipeTopAppBar
+import com.example.recipeapp.ui.components.ScreenHeader
 
 @Composable
 fun HomeScreen(
@@ -52,18 +54,13 @@ fun HomeScreen(
     val favoriteIds by viewModel.favoriteIds.collectAsStateWithLifecycle()
 
     Scaffold(
-        topBar = {
-            RecipeTopAppBar(
-                title = stringResource(R.string.home_title),
-                canNavigateBack = false
-            )
-        }
+        topBar = { ScreenHeader(title = stringResource(R.string.home_headline)) }
     ) { innerPadding ->
         Column(modifier = Modifier.padding(innerPadding)) {
             OutlinedTextField(
                 value = searchText,
                 onValueChange = { viewModel.onSearchChange(it) },
-                label = { Text(stringResource(R.string.search_label)) },
+                placeholder = { Text(stringResource(R.string.search_label)) },
                 leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                 trailingIcon = {
                     if (searchText.isNotEmpty()) {
@@ -76,9 +73,15 @@ fun HomeScreen(
                     }
                 },
                 singleLine = true,
+                shape = RoundedCornerShape(16.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+                    unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+                    unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant
+                ),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(start = 16.dp, top = 16.dp, end = 16.dp)
+                    .padding(start = 20.dp, top = 8.dp, end = 20.dp)
             )
             when (val state = uiState) {
                 is UiState.Loading -> LoadingContent()
