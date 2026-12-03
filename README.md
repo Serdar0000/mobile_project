@@ -17,6 +17,16 @@ The project was made by a team of three students for the Mobile Development cour
 - **Dark theme:** switch between light and dark theme from the header. The choice and the sort order are saved in DataStore.
 - **Navigation:** floating bottom bar with Home, Favorites and My recipes. The bar hides on the detail, form and camera screens.
 
+## Screenshots
+
+| Sign in | Home | Recipe detail | Favorites |
+|---|---|---|---|
+| <img src="docs/screenshots/login.png" width="200" alt="Sign in screen"> | <img src="docs/screenshots/home.png" width="200" alt="Home screen with recipes from the API"> | <img src="docs/screenshots/detail.png" width="200" alt="Recipe detail with ingredients and steps"> | <img src="docs/screenshots/favorites.png" width="200" alt="Favorites with notes and star ratings"> |
+
+| My recipes | New recipe | Camera | Dark theme |
+|---|---|---|---|
+| <img src="docs/screenshots/my_recipes.png" width="200" alt="My recipes grid with photos"> | <img src="docs/screenshots/new_recipe.png" width="200" alt="New recipe form with photo area"> | <img src="docs/screenshots/camera.png" width="200" alt="CameraX preview with capture button"> | <img src="docs/screenshots/home_dark.png" width="200" alt="Home screen in dark theme"> |
+
 ## How to run
 
 1. Open the project in Android Studio.
