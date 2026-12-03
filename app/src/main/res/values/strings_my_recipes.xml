@@ -20,4 +20,8 @@
     <string name="delete_recipe_question">Delete \"%1$s\"? This cannot be undone.</string>
     <string name="delete_confirm">Delete</string>
     <string name="delete_cancel">Cancel</string>
+    <string name="my_recipe_ingredients">Ingredients</string>
+    <string name="my_recipe_steps">Steps</string>
+    <string name="my_recipe_list_item">• %1$s</string>
+    <string name="my_recipe_not_found">Recipe not found</string>
 </resources>
