@@ -1,69 +1,33 @@
 # Recipe App
 
-A simple recipe book for Android. You can see a list of recipes, search them by name, open a recipe to see its ingredients and steps, and save it to favorites. The data is kept in memory, so there is no database and no internet.
+An Android recipe book built with Jetpack Compose. Recipes come from the free [TheMealDB](https://www.themealdb.com/) API. You can search them, open a recipe with ingredients and steps, save favorites with your own note and rating, and add your own recipes with a photo from the camera. Users sign in with an email account through Firebase Authentication.
+
+The project was made by a team of three students for the Mobile Development course (Weeks 12–14, Assignments 6–11).
 
 ## Features
 
-- **Home:** a list of all recipes with a photo, cooking time and category
-- **Search:** filter recipes by name as you type. The text stays after screen rotation
-- **Detail:** a large photo, category, time, ingredients and steps of the recipe
-- **Favorites:** add or remove a recipe with one button on the Detail screen
-- **Favorites screen:** only your favorite recipes, with a message when the list is empty
-- **Navigation:** move between the three screens with the top bar back arrow or the system back button
-
-## Recipes
-
-| Recipe | Category | Time |
-|---|---|---|
-| Pancakes | Breakfast | 20 min |
-| Shakshuka | Breakfast | 25 min |
-| Chicken Soup | Lunch | 50 min |
-| Caesar Salad | Lunch | 15 min |
-| Plov | Dinner | 90 min |
-| Beshbarmak | Dinner | 120 min |
-| Cheesecake | Dessert | 80 min |
-| Baursaki | Dessert | 40 min |
-
-## Tech stack
-
-- Kotlin
-- Jetpack Compose with Material 3
-- MVVM: ViewModel + StateFlow
-- Navigation Compose
-
-## Project structure
-
-```
-app/src/main/java/com/example/recipeapp/
-├── MainActivity.kt
-├── RecipeApp.kt            NavHost with the three screens
-├── data/
-│   ├── Recipe.kt           recipe data class
-│   └── RecipeRepository.kt sample recipes in a StateFlow
-└── ui/
-    ├── components/         RecipeCard, RecipeTopAppBar
-    ├── home/               HomeScreen, HomeViewModel
-    ├── detail/             RecipeDetailScreen, DetailViewModel
-    ├── favorites/          FavoritesScreen, FavoritesViewModel
-    └── theme/              colors, typography, theme
-```
+- **Sign in:** email and password login and registration with Firebase Authentication. The session stays after restart, and you can sign out from the header.
+- **Home:** recipes loaded from TheMealDB with photos, category and cuisine. A heart badge marks recipes that are already in favorites.
+- **Search:** search by name through the API with a 400 ms debounce. A clear button resets the search.
+- **Screen states:** loading spinner, error with a Retry button (for example, without internet), and an empty state when nothing is found.
+- **Recipe detail:** large photo, category, ingredients and numbered steps, loaded by id from the API.
+- **Favorites:** add a recipe from the detail screen, then edit a note and a 1–5 star rating or remove it. Stored in a Room database.
+- **Sorting:** sort favorites by name or by date added.
+- **My recipes:** create your own recipe, take a photo of the dish with CameraX, and delete it later. Recipes are stored in Room and photos in the app folder.
+- **Dark theme:** switch between light and dark theme from the header. The choice and the sort order are saved in DataStore.
+- **Navigation:** floating bottom bar with Home, Favorites and My recipes. The bar hides on the detail, form and camera screens.
 
 ## How to run
 
 1. Open the project in Android Studio.
 2. Wait for the Gradle sync to finish.
 3. Run the `app` configuration on an emulator or a phone with Android 7.0 (API 24) or newer.
+4. Create an account on the sign-in screen, or sign in with an existing one.
+
+The app needs internet for recipes and sign in. Favorites, your own recipes and settings work offline.
 
 Or build the APK from the command line:
 
 ```
 ./gradlew assembleDebug
 ```
-
-## Team
-
-| Member | Part |
-|---|---|
-| abdyken | Project setup, data, navigation, Favorites screen |
-| Serdar0000 | Home screen, search, RecipeCard |
-| Yerassyl-Alimkulov | Detail screen, favorite button |
