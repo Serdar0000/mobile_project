@@ -56,7 +56,8 @@ fun AddRecipeScreen(
             RecipeTopAppBar(
                 title = stringResource(R.string.add_recipe_title),
                 canNavigateBack = true,
-                onBack = onBack
+                onBack = onBack,
+                showSignOut = false
             )
         }
     ) { innerPadding ->

@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
@@ -28,6 +29,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.example.recipeapp.ui.auth.AuthViewModel
+import com.example.recipeapp.ui.auth.LoginScreen
 import com.example.recipeapp.ui.detail.RecipeDetailScreen
 import com.example.recipeapp.ui.favorites.FavoritesScreen
 import com.example.recipeapp.ui.home.HomeScreen
@@ -49,6 +52,13 @@ private enum class Tab(
 
 @Composable
 fun RecipeApp(navController: NavHostController = rememberNavController()) {
+    val authViewModel: AuthViewModel = viewModel()
+    val user by authViewModel.user.collectAsStateWithLifecycle()
+    if (user == null) {
+        LoginScreen(viewModel = authViewModel)
+        return
+    }
+
     val backStackEntry by navController.currentBackStackEntryAsState()
     val showBottomBar = Tab.entries.any { it.route == backStackEntry?.destination?.route }
 

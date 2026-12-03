@@ -16,6 +16,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.recipeapp.R
+import com.example.recipeapp.ui.auth.SignOutButton
 import com.example.recipeapp.ui.settings.ThemeToggleButton
 import com.example.recipeapp.ui.theme.RecipeAppTheme
 
@@ -27,6 +28,7 @@ fun RecipeTopAppBar(
     onBack: () -> Unit = {},
     actions: @Composable RowScope.() -> Unit = {},
     showThemeToggle: Boolean = true,
+    showSignOut: Boolean = true,
     modifier: Modifier = Modifier
 ) {
     TopAppBar(
@@ -53,6 +55,9 @@ fun RecipeTopAppBar(
             if (showThemeToggle) {
                 ThemeToggleButton()
             }
+            if (showSignOut) {
+                SignOutButton()
+            }
         },
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.primaryContainer,
@@ -68,6 +73,11 @@ fun RecipeTopAppBar(
 @Composable
 fun RecipeTopAppBarPreview() {
     RecipeAppTheme {
-        RecipeTopAppBar(title = "Plov", canNavigateBack = true, showThemeToggle = false)
+        RecipeTopAppBar(
+            title = "Plov",
+            canNavigateBack = true,
+            showThemeToggle = false,
+            showSignOut = false
+        )
     }
 }

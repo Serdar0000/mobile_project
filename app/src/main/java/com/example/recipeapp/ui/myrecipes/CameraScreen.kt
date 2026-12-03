@@ -71,7 +71,8 @@ fun CameraScreen(
                 title = stringResource(R.string.take_photo),
                 canNavigateBack = true,
                 onBack = onBack,
-                showThemeToggle = false
+                showThemeToggle = false,
+                showSignOut = false
             )
         }
     ) { innerPadding ->
