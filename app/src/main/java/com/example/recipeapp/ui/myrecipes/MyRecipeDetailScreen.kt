@@ -1,5 +1,6 @@
 package com.example.recipeapp.ui.myrecipes
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,13 +20,20 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -50,11 +58,37 @@ fun MyRecipeDetailScreen(
     viewModel: MyRecipeDetailViewModel = viewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    var showDeleteDialog by remember { mutableStateOf(false) }
+
+    if (showDeleteDialog) {
+        val title = (uiState as? UiState.Success)?.data?.title.orEmpty()
+        AlertDialog(
+            onDismissRequest = { showDeleteDialog = false },
+            title = { Text(stringResource(R.string.delete_recipe)) },
+            text = { Text(stringResource(R.string.delete_recipe_question, title)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    showDeleteDialog = false
+                    viewModel.delete(onDeleted = onBack)
+                }) {
+                    Text(stringResource(R.string.delete_confirm))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDeleteDialog = false }) {
+                    Text(stringResource(R.string.delete_cancel))
+                }
+            }
+        )
+    }
 
     Scaffold(contentWindowInsets = WindowInsets(0)) { innerPadding ->
         Box(modifier = Modifier.padding(innerPadding)) {
             when (val state = uiState) {
-                is UiState.Success -> MyRecipeDetailContent(recipe = state.data)
+                is UiState.Success -> MyRecipeDetailContent(
+                    recipe = state.data,
+                    onDeleteClick = { showDeleteDialog = true }
+                )
                 is UiState.Loading -> Box(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center
@@ -83,7 +117,7 @@ fun MyRecipeDetailScreen(
 }
 
 @Composable
-private fun MyRecipeDetailContent(recipe: MyRecipeEntity) {
+private fun MyRecipeDetailContent(recipe: MyRecipeEntity, onDeleteClick: () -> Unit) {
     Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
         RecipePhoto(recipe)
         Column(
@@ -110,6 +144,18 @@ private fun MyRecipeDetailContent(recipe: MyRecipeEntity) {
                 title = stringResource(R.string.my_recipe_steps),
                 lines = recipe.instructions.lines()
             )
+            Spacer(modifier = Modifier.height(24.dp))
+            OutlinedButton(
+                onClick = onDeleteClick,
+                shape = RoundedCornerShape(16.dp),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.3f)),
+                colors = ButtonDefaults.outlinedButtonColors(
+                    contentColor = MaterialTheme.colorScheme.error
+                ),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(stringResource(R.string.delete_recipe))
+            }
         }
     }
 }
