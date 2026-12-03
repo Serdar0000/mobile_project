@@ -35,6 +35,7 @@ import com.example.recipeapp.ui.components.ScreenHeader
 @Composable
 fun MyRecipesScreen(
     onAddClick: () -> Unit,
+    onRecipeClick: (Long) -> Unit,
     viewModel: MyRecipesViewModel = viewModel()
 ) {
     val recipes by viewModel.recipes.collectAsStateWithLifecycle()
@@ -70,6 +71,7 @@ fun MyRecipesScreen(
         } else {
             MyRecipeList(
                 recipes = recipes,
+                onRecipeClick = onRecipeClick,
                 onDelete = { recipeToDelete = it },
                 modifier = Modifier.padding(innerPadding)
             )
@@ -80,6 +82,7 @@ fun MyRecipesScreen(
 @Composable
 private fun MyRecipeList(
     recipes: List<MyRecipeEntity>,
+    onRecipeClick: (Long) -> Unit,
     onDelete: (MyRecipeEntity) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -91,7 +94,11 @@ private fun MyRecipeList(
         modifier = modifier
     ) {
         items(recipes, key = { it.id }) { recipe ->
-            MyRecipeCard(recipe = recipe, onDelete = { onDelete(recipe) })
+            MyRecipeCard(
+                recipe = recipe,
+                onClick = { onRecipeClick(recipe.id) },
+                onDelete = { onDelete(recipe) }
+            )
         }
     }
 }

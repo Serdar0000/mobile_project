@@ -48,6 +48,7 @@ import com.example.recipeapp.ui.favorites.FavoritesScreen
 import com.example.recipeapp.ui.home.HomeScreen
 import com.example.recipeapp.ui.myrecipes.AddRecipeScreen
 import com.example.recipeapp.ui.myrecipes.CameraScreen
+import com.example.recipeapp.ui.myrecipes.MyRecipeDetailScreen
 import com.example.recipeapp.ui.myrecipes.MyRecipesScreen
 
 private const val PHOTO_PATH_KEY = "photo_path"
@@ -120,8 +121,15 @@ fun RecipeApp(navController: NavHostController = rememberNavController()) {
             }
             composable(route = Tab.MyRecipes.route) {
                 MyRecipesScreen(
-                    onAddClick = { navController.navigate("add_recipe") }
+                    onAddClick = { navController.navigate("add_recipe") },
+                    onRecipeClick = { id -> navController.navigate("my_recipe/$id") }
                 )
+            }
+            composable(
+                route = "my_recipe/{recipeId}",
+                arguments = listOf(navArgument("recipeId") { type = NavType.LongType })
+            ) {
+                MyRecipeDetailScreen(onBack = { navController.navigateUp() })
             }
             composable(route = "add_recipe") { entry ->
                 val photoPath by entry.savedStateHandle
